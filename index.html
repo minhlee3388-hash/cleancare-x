@@ -59,7 +59,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
 
   <table aria-label="Summary">
     <tr><td>No data collection</td><td>The app does not collect, sell or share any personal data.</td></tr>
-    <tr><td>Microsoft Store only</td><td>The Microsoft Store version contacts only the Microsoft Store service built into Windows, to check for and buy the Pro version. It never connects to any server of the publisher.</td></tr>
+    <tr><td>Microsoft Store only</td><td>The Microsoft Store version contacts only the Microsoft Store service built into Windows, to check for and buy the Pro version. It never connects to any server of the publisher. The version installed with the setup program makes no network connections.</td></tr>
     <tr><td>Payments by Microsoft</td><td>Pro is a one-time add-on sold by the Microsoft Store. Microsoft processes the payment; the app and the publisher never receive your card or payment details.</td></tr>
     <tr><td>No ads, no tracking</td><td>There are no ads, analytics, tracking code or third-party SDKs.</td></tr>
     <tr><td>Everything stays on your PC</td><td>All scanning and cleaning happens locally. You can remove the app's settings and logs at any time.</td></tr>
@@ -68,7 +68,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
   <h2>What the app reads on your computer</h2>
   <ul>
     <li><b>File sizes</b> in the folders it cleans (temporary files, caches, Recycle Bin, error reports and the other items shown on screen), to calculate how much space can be freed. It does not open or read the contents of your files, messages or passwords.</li>
-    <li><b>Duplicate file check</b>: file names, sizes and a fingerprint of the first and last part of files on the drives you choose, only to find copies.</li>
+    <li><b>Duplicate file check</b>: file names and sizes on the drives you choose, then a fingerprint (hash) of the file content calculated on your computer, only to confirm which files are exact copies. File contents are never sent anywhere.</li>
     <li><b>Startup apps and installed programs</b>, from the standard Windows lists, so you can turn startup apps on or off and uninstall programs.</li>
     <li><b>Hardware details, temperatures and performance</b> (processor, memory, graphics card, disks, network adapters, Windows edition and activation status), and the <b>list of running programs</b>, only to show them on your screen.</li>
   </ul>
@@ -76,7 +76,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
 
   <h2>What the app stores on your computer</h2>
   <ul>
-    <li>Your settings (language, tray monitor, chosen options) and an activity log with item names, file counts and sizes cleaned. They are kept only on your computer and are never sent anywhere. You can open the log with “Open logs” in About.</li>
+    <li>Your settings (language, chosen options) and an activity log with item names, file counts and sizes cleaned. They are kept only on your computer and are never sent anywhere. You can open the log with “Open logs” in About.</li>
     <li>Before deleting leftover registry keys of an uninstalled program, a backup <code>.reg</code> file on your computer, so you can restore it.</li>
     <li><b>Trial and Pro status</b>: the trial start date (7-day trial), the most recent time of use and whether Pro is active, each with a check code bound to the computer, in the registry (<code>HKEY_CURRENT_USER</code> and <code>HKEY_LOCAL_MACHINE\Software\CleanCare</code>) and in <code>%ProgramData%\CleanCare\license.dat</code>. This lets the trial be counted and Pro be remembered offline. It never leaves your computer.</li>
   </ul>
@@ -108,7 +108,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
 
   <table aria-label="Tóm tắt">
     <tr><td>Không thu thập dữ liệu</td><td>Phần mềm không thu thập, không bán và không chia sẻ dữ liệu cá nhân.</td></tr>
-    <tr><td>Chỉ Microsoft Store</td><td>Bản trên Microsoft Store chỉ liên lạc với dịch vụ Microsoft Store có sẵn trong Windows để kiểm tra và mua bản Pro. Phần mềm không bao giờ kết nối tới máy chủ nào của nhà phát hành.</td></tr>
+    <tr><td>Chỉ Microsoft Store</td><td>Bản trên Microsoft Store chỉ liên lạc với dịch vụ Microsoft Store có sẵn trong Windows để kiểm tra và mua bản Pro. Phần mềm không bao giờ kết nối tới máy chủ nào của nhà phát hành. Bản cài bằng bộ cài không kết nối mạng.</td></tr>
     <tr><td>Thanh toán do Microsoft</td><td>Bản Pro là gói bổ sung mua một lần do Microsoft Store bán. Microsoft xử lý thanh toán; phần mềm và nhà phát hành không bao giờ nhận thông tin thẻ hay thông tin thanh toán của bạn.</td></tr>
     <tr><td>Không quảng cáo, không theo dõi</td><td>Không có quảng cáo, công cụ phân tích, mã theo dõi hay thư viện của bên thứ ba.</td></tr>
     <tr><td>Mọi thứ ở trên máy bạn</td><td>Quét và dọn dẹp đều diễn ra trên máy. Bạn có thể xoá cài đặt và nhật ký của phần mềm bất cứ lúc nào.</td></tr>
@@ -117,7 +117,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
   <h2>Phần mềm đọc những gì trên máy</h2>
   <ul>
     <li><b>Kích thước tệp</b> trong các thư mục cần dọn (tệp tạm, bộ nhớ đệm, Thùng rác, báo cáo lỗi và các mục hiển thị trên màn hình) để tính dung lượng có thể giải phóng. Phần mềm không mở, không đọc nội dung tệp, tin nhắn hay mật khẩu.</li>
-    <li><b>Tìm file trùng lặp</b>: tên, kích thước và dấu vân tay phần đầu, phần cuối của tệp trên các ổ bạn chọn, chỉ để tìm bản sao.</li>
+    <li><b>Tìm file trùng lặp</b>: tên và kích thước tệp trên các ổ bạn chọn, sau đó tính dấu vân tay (mã băm) nội dung tệp ngay trên máy, chỉ để xác nhận tệp nào là bản sao giống hệt. Nội dung tệp không bao giờ được gửi đi đâu.</li>
     <li><b>Ứng dụng khởi động cùng Windows và phần mềm đã cài</b>, lấy từ danh sách chuẩn của Windows, để bạn bật/tắt khởi động và gỡ cài đặt.</li>
     <li><b>Thông tin phần cứng, nhiệt độ và hiệu năng</b> (bộ xử lý, bộ nhớ, card màn hình, ổ đĩa, card mạng, phiên bản và bản quyền Windows) cùng <b>danh sách chương trình đang chạy</b>, chỉ để hiển thị trên màn hình của bạn.</li>
   </ul>
@@ -125,7 +125,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
 
   <h2>Phần mềm lưu gì trên máy</h2>
   <ul>
-    <li>Các lựa chọn của bạn (ngôn ngữ, theo dõi ở khay, tuỳ chọn) và nhật ký hoạt động gồm tên hạng mục, số tệp và dung lượng đã dọn. Các dữ liệu này chỉ được lưu trên máy của bạn, không gửi đi đâu. Bạn có thể mở nhật ký bằng nút “Mở nhật ký” trong mục Giới thiệu.</li>
+    <li>Các lựa chọn của bạn (ngôn ngữ, tuỳ chọn) và nhật ký hoạt động gồm tên hạng mục, số tệp và dung lượng đã dọn. Các dữ liệu này chỉ được lưu trên máy của bạn, không gửi đi đâu. Bạn có thể mở nhật ký bằng nút “Mở nhật ký” trong mục Giới thiệu.</li>
     <li>Trước khi xoá khoá registry còn sót của phần mềm đã gỡ, một tệp sao lưu <code>.reg</code> trên máy của bạn để khôi phục khi cần.</li>
     <li><b>Dùng thử và trạng thái Pro</b>: ngày bắt đầu dùng thử (dùng thử 7 ngày), thời điểm dùng gần nhất và trạng thái bản Pro, mỗi mục kèm mã kiểm tra gắn với máy tính, lưu trong registry (<code>HKEY_CURRENT_USER</code> và <code>HKEY_LOCAL_MACHINE\Software\CleanCare</code>) và tệp <code>%ProgramData%\CleanCare\license.dat</code>, để tính thời gian dùng thử và nhớ bản Pro khi không có mạng. Dữ liệu này không rời khỏi máy.</li>
   </ul>
