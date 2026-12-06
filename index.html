@@ -55,7 +55,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
 
 <section id="en" lang="en">
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective 4 December 2026 · applies to Clean &amp; Care X for Windows 10 and 11, version 1.0 and later, including the Microsoft Store version.</p>
+  <p class="meta">Effective 6 December 2026 · applies to Clean &amp; Care X for Windows 10 and 11, version 1.0 and later, including the Microsoft Store version.</p>
 
   <table aria-label="Summary">
     <tr><td>No data collection</td><td>The app does not collect, sell or share any personal data.</td></tr>
@@ -70,6 +70,8 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
     <li><b>File sizes</b> in the folders it cleans (temporary files, caches, Recycle Bin, error reports and the other items shown on screen), to calculate how much space can be freed. It does not read your messages or passwords.</li>
     <li><b>Zalo cleanup</b>: for files without an extension in Zalo's data folders, the app reads the first few kilobytes on your computer only to recognise the file type (photo, video, document…). It never reads messages and never sends files anywhere.</li>
     <li><b>Duplicate file check</b>: file names and sizes on the drives you choose, then a fingerprint (hash) of the file content calculated on your computer, only to confirm which files are exact copies. File contents are never sent anywhere.</li>
+    <li><b>Organize downloaded files and Batch rename files</b>: file names, extensions and sizes in the folder you choose, to sort or rename files on your computer. File contents are not read. The Undo list (old and new paths) is kept in <code>%LOCALAPPDATA%\CleanCare</code> and never sent anywhere.</li>
+    <li><b>Antivirus protection status</b>, read from Windows Security Center only to show it in the PC specs tab, Quick check and the weekly report. The app does not change any security setting and does not send this information anywhere.</li>
     <li><b>Startup apps and installed programs</b>, from the standard Windows lists, so you can turn startup apps on or off and uninstall programs.</li>
     <li><b>Hardware details, temperatures and performance</b> (processor, memory, graphics card, disks, network adapters, Windows edition and activation status), and the <b>list of running programs</b>, only to show them on your screen.</li>
   </ul>
@@ -86,6 +88,13 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
   <h2>Microsoft Store</h2>
   <p>If you install the app from the Microsoft Store, Microsoft may collect information about downloads, installs and crashes under its own privacy statement.</p>
   <p>To check for and buy the Pro version, the app uses the Microsoft Store service in Windows through its <code>CleanCareStore.exe</code> component, which runs without administrator rights inside the same package. Windows and the Microsoft Store handle the Microsoft account signed in to the Store and the product IDs needed to verify your purchase; the app only receives the result (“Pro owned” or “not owned”) and the displayed price. Payment is processed by Microsoft under the <a href="https://www.microsoft.com/storedocs/terms-of-sale">Microsoft Store Terms of Sale</a> and the <a href="https://privacy.microsoft.com">Microsoft Privacy Statement</a>. The publisher only receives aggregated sales reports from Microsoft through Partner Center (for example the number of purchases per country), never your card or payment details, and does not use them to identify you.</p>
+
+  <h2>Weekly report and Auto clean</h2>
+  <p>To compare one week with the next, the app stores summary figures in <code>%LOCALAPPDATA%\CleanCare</code> on your computer: free space on the system drive, the size of the Downloads folder, Zalo and browser cache, boot time, battery health, and the data written, power-on hours, life left and power cycles of the system drive, plus the amount of space cleaned. Nothing is sent anywhere.</p>
+  <p>Auto clean is off by default. When you turn it on and agree, the app creates the Task Scheduler task <code>CleanCareX\Tray</code> so it starts with Windows and runs in the system tray. Turning Auto clean off (Cleanup tab, or <b>Stop running in the system tray</b> in the PC specs tab) or uninstalling the app removes the task.</p>
+
+  <h2>App updates (winget)</h2>
+  <p>Only when you click <b>App updates</b>, the app runs winget, the App Installer built into Windows, to list programs with newer versions and to update the ones you select. winget connects to Microsoft’s package source and to each program’s publisher under Microsoft’s own policies. Clean &amp; Care X sends no data to the publisher.</p>
 
   <h2>Data you choose to delete</h2>
   <p>Every cleanup, deletion, uninstall and settings change in Clean &amp; Care X happens entirely on your computer and only after you select the items and confirm the command. The app never uploads, keeps or transmits copies of the data you delete, and the publisher has no access to your computer and no ability to recover deleted data. By confirming an operation you acknowledge that you have read the warnings and understand its consequences. Back up anything you want to keep before cleaning, for example with Zalo's <b>Export data</b> feature (Settings › Data › Export data). Responsibility for user-initiated deletions and changes is set out in section 5 of the Terms of Use.</p>
@@ -105,7 +114,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
 
 <section id="vi" lang="vi">
   <h1>Chính sách quyền riêng tư</h1>
-  <p class="meta">Có hiệu lực từ ngày 04/12/2026 · áp dụng cho phần mềm Clean &amp; Care X trên Windows 10 và 11, phiên bản 1.0 trở về sau, kể cả bản trên Microsoft Store.</p>
+  <p class="meta">Có hiệu lực từ ngày 06/12/2026 · áp dụng cho phần mềm Clean &amp; Care X trên Windows 10 và 11, phiên bản 1.0 trở về sau, kể cả bản trên Microsoft Store.</p>
 
   <table aria-label="Tóm tắt">
     <tr><td>Không thu thập dữ liệu</td><td>Phần mềm không thu thập, không bán và không chia sẻ dữ liệu cá nhân.</td></tr>
@@ -120,6 +129,8 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
     <li><b>Kích thước tệp</b> trong các thư mục cần dọn (tệp tạm, bộ nhớ đệm, Thùng rác, báo cáo lỗi và các mục hiển thị trên màn hình) để tính dung lượng có thể giải phóng. Phần mềm không đọc nội dung tin nhắn hay mật khẩu.</li>
     <li><b>Dọn Zalo</b>: với tệp không có đuôi trong thư mục dữ liệu Zalo, phần mềm đọc vài KB đầu tệp ngay trên máy chỉ để biết loại tệp (ảnh, video, tài liệu…). Không đọc tin nhắn, không gửi tệp đi đâu.</li>
     <li><b>Tìm file trùng lặp</b>: tên và kích thước tệp trên các ổ bạn chọn, sau đó tính dấu vân tay (mã băm) nội dung tệp ngay trên máy, chỉ để xác nhận tệp nào là bản sao giống hệt. Nội dung tệp không bao giờ được gửi đi đâu.</li>
+    <li><b>Sắp xếp File tải về và Đổi tên File hàng loạt</b>: tên, đuôi và kích thước tệp trong thư mục bạn chọn, để sắp xếp hoặc đổi tên ngay trên máy. Không đọc nội dung tệp. Danh sách để Hoàn tác (đường dẫn cũ và mới) lưu trong <code>%LOCALAPPDATA%\CleanCare</code>, không gửi đi đâu.</li>
+    <li><b>Trạng thái bảo vệ chống virus</b>, đọc từ Trung tâm bảo mật của Windows (Windows Security Center) chỉ để hiển thị ở tab Cấu hình máy, Kiểm tra nhanh và Báo cáo tuần. Phần mềm không thay đổi thiết lập bảo mật và không gửi thông tin này đi đâu.</li>
     <li><b>Ứng dụng khởi động cùng Windows và phần mềm đã cài</b>, lấy từ danh sách chuẩn của Windows, để bạn bật/tắt khởi động và gỡ cài đặt.</li>
     <li><b>Thông tin phần cứng, nhiệt độ và hiệu năng</b> (bộ xử lý, bộ nhớ, card màn hình, ổ đĩa, card mạng, phiên bản và bản quyền Windows) cùng <b>danh sách chương trình đang chạy</b>, chỉ để hiển thị trên màn hình của bạn.</li>
   </ul>
@@ -136,6 +147,13 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
   <h2>Microsoft Store</h2>
   <p>Nếu bạn cài phần mềm từ Microsoft Store, Microsoft có thể thu thập thông tin về lượt tải, cài đặt và lỗi theo tuyên bố quyền riêng tư của Microsoft.</p>
   <p>Để kiểm tra và mua bản Pro, phần mềm dùng dịch vụ Microsoft Store của Windows thông qua thành phần <code>CleanCareStore.exe</code> (chạy không cần quyền quản trị, nằm trong cùng gói cài đặt). Windows và Microsoft Store tự xử lý tài khoản Microsoft đang đăng nhập Store và mã sản phẩm cần thiết để xác minh giao dịch; phần mềm chỉ nhận lại kết quả (“đã có” hoặc “chưa có” bản Pro) và giá hiển thị. Việc thanh toán do Microsoft thực hiện theo <a href="https://www.microsoft.com/storedocs/terms-of-sale">Điều khoản bán hàng của Microsoft Store</a> và <a href="https://privacy.microsoft.com">Tuyên bố về quyền riêng tư của Microsoft</a>. Qua Partner Center, nhà phát hành chỉ nhận báo cáo bán hàng tổng hợp (ví dụ số lượt mua theo quốc gia), không bao giờ nhận thông tin thẻ hay thanh toán của bạn và không dùng báo cáo để nhận diện bạn.</p>
+
+  <h2>Báo cáo tuần và Dọn tự động</h2>
+  <p>Để so sánh giữa các tuần, phần mềm lưu số liệu tóm tắt trong <code>%LOCALAPPDATA%\CleanCare</code> trên máy của bạn: dung lượng trống của ổ hệ thống, dung lượng thư mục Tải về, Zalo và bộ nhớ đệm trình duyệt, thời gian khởi động máy, tình trạng pin, dữ liệu đã ghi, giờ chạy, tuổi thọ và số lần bật tắt theo ổ hệ thống, cùng dung lượng đã dọn. Không có gì được gửi đi.</p>
+  <p>Dọn tự động mặc định tắt. Khi bạn bật và đồng ý, phần mềm tạo tác vụ <code>CleanCareX\Tray</code> trong Task Scheduler để khởi động cùng Windows và chạy ở khay hệ thống. Tắt Dọn tự động (tab Dọn dẹp, hoặc nút <b>Tắt hiện ở khay hệ thống</b> ở tab Cấu hình máy) hoặc gỡ phần mềm sẽ xoá tác vụ này.</p>
+
+  <h2>Phần mềm cần cập nhật (winget)</h2>
+  <p>Chỉ khi bạn bấm <b>Phần mềm cần cập nhật</b>, phần mềm chạy winget (Trình cài đặt ứng dụng có sẵn trong Windows) để liệt kê phần mềm có bản mới và cập nhật các phần mềm bạn chọn. winget kết nối nguồn phần mềm của Microsoft và trang của nhà phát hành từng phần mềm theo chính sách của Microsoft. Clean &amp; Care X không gửi dữ liệu nào cho nhà phát hành.</p>
 
   <h2>Dữ liệu bạn chọn xoá</h2>
   <p>Mọi thao tác dọn dẹp, xoá, gỡ cài đặt và thay đổi thiết lập trong Clean &amp; Care X diễn ra hoàn toàn trên máy của bạn và chỉ được thực hiện sau khi bạn chọn hạng mục và xác nhận lệnh. Phần mềm không tải lên, không giữ và không gửi bản sao dữ liệu bị xoá; nhà phát hành không có quyền truy cập máy của bạn và không có khả năng khôi phục dữ liệu đã xoá. Khi xác nhận một thao tác, bạn xác nhận đã đọc cảnh báo và hiểu rõ hậu quả của thao tác đó. Hãy tự sao lưu dữ liệu cần giữ trước khi dọn dẹp, ví dụ dùng tính năng <b>Xuất dữ liệu</b> của Zalo (Cài đặt › Dữ liệu › Xuất dữ liệu). Trách nhiệm đối với các thao tác xoá và thay đổi do người dùng thực hiện được quy định tại mục 5 của Điều khoản sử dụng.</p>
