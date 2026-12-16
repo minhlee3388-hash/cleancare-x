@@ -116,6 +116,27 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
     <li><b>How to remove it completely:</b> About › Delete app data, tick “Trial date and license marker”. All copies are deleted. Do this before uninstalling.</li>
     <li><b>Where it is disclosed:</b> in that dialog, in the privacy policy and in the Store description.</li>
   </ul>
+
+  <h2>8. Why unvirtualized writes are needed</h2>
+  <ul>
+    <li><b>What breaks without it.</b> By default, writes of a packaged app to <code>HKEY_CURRENT_USER</code> go to a private hive that only the app can see, and new files in <code>AppData</code> go to a private folder. The app uses the normal Windows registry and file APIs, but Windows, Explorer and other programs would never see the result: a startup app would still start, hidden files would stay hidden, Win+R history would still be there, and leftover keys of an uninstalled program would stay.</li>
+    <li><b>Why not a list of specific keys (flexible virtualization).</b> That list also needs the <code>unvirtualizedResources</code> capability. It works only on Windows 11, and the app supports Windows 10 version 2004 and later. Most of all, the key names of programs the user uninstalls cannot be known when the package is built.</li>
+    <li><b>Where the app writes.</b> HKCU: only the keys listed in section 3. AppData: the app's own folder <code>%LOCALAPPDATA%\CleanCare</code> (logs, report data, registry backups; they are real files so that the user can open them in Explorer), plus deleting the caches, shortcuts and leftovers the user chose.</li>
+  </ul>
+
+  <h2>9. Store helper and shared settings</h2>
+  <ul>
+    <li><code>CleanCareStore.exe</code> does not need and does not request administrator rights. It exists because the Microsoft Store purchase window has to be opened by a program with standard rights.</li>
+    <li>It only reads one shared setting, the display language in <code>HKCU\Software\CleanCare</code>. It writes nothing to the registry.</li>
+    <li>It exchanges small text files with the main window in <code>%ProgramData%\CleanCare\store</code>. Standard users can add files there but cannot replace the folder, which is owned by administrators.</li>
+  </ul>
+
+  <h2>10. What stays after uninstall and how to remove it</h2>
+  <ul>
+    <li>Windows removes the program files and the startup entry. An MSIX package cannot run its own cleanup step, so unvirtualized data stays: settings in <code>HKCU\Software\CleanCare</code>, logs and backups in <code>%LOCALAPPDATA%\CleanCare</code>, and the trial marker (section 7).</li>
+    <li>To remove all of it, use About › Delete app data before uninstalling and tick every box. The dialog can then open the Windows uninstall page. Registry backups are not ticked by default, because without them earlier registry deletions cannot be undone.</li>
+    <li>Windows settings the user changed with the app (for example a disabled startup app) are normal Windows settings. They stay as the user set them and can be changed back in the app or in Windows.</li>
+  </ul>
   <div class="contact">
     <b>Contact</b><br>
     LCM-VN · Vietnam<br>
@@ -185,6 +206,27 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
     <li><b>Vì sao còn lại sau khi gỡ:</b> để cài lại không làm mới 7 ngày dùng thử. Không dùng vào việc khác và không rời khỏi máy.</li>
     <li><b>Cách xoá hẳn:</b> Giới thiệu › Xoá dữ liệu ứng dụng, tích “Dấu ngày dùng thử và giấy phép”. Mọi bản sao đều bị xoá. Làm trước khi gỡ.</li>
     <li><b>Nói rõ ở đâu:</b> ngay trong hộp thoại đó, trong chính sách quyền riêng tư và trong mô tả trên Store.</li>
+  </ul>
+
+  <h2>8. Vì sao cần ghi không ảo hoá</h2>
+  <ul>
+    <li><b>Thiếu quyền này thì hỏng gì.</b> Mặc định, ứng dụng đóng gói ghi vào <code>HKEY_CURRENT_USER</code> thì dữ liệu vào một vùng riêng chỉ ứng dụng đó thấy, và tệp mới trong <code>AppData</code> vào thư mục riêng. Phần mềm vẫn dùng API registry và tệp bình thường của Windows, nhưng Windows, Explorer và phần mềm khác không thấy kết quả: ứng dụng khởi động vẫn chạy, tệp ẩn vẫn ẩn, lịch sử Win + R vẫn còn, khoá còn sót của phần mềm đã gỡ vẫn nằm đó.</li>
+    <li><b>Vì sao không khai báo từng khoá (flexible virtualization).</b> Cách đó cũng cần chính quyền <code>unvirtualizedResources</code>. Nó chỉ chạy trên Windows 11, còn phần mềm hỗ trợ từ Windows 10 bản 2004. Quan trọng nhất, không thể biết trước tên khoá của những phần mềm mà người dùng sẽ gỡ.</li>
+    <li><b>Phần mềm ghi ở đâu.</b> HKCU: chỉ các khoá ở mục 3. AppData: thư mục riêng <code>%LOCALAPPDATA%\CleanCare</code> (nhật ký, số liệu báo cáo, bản sao lưu registry; là tệp thật để người dùng mở được bằng Explorer), và xoá bộ nhớ đệm, lối tắt, phần còn sót mà người dùng chọn.</li>
+  </ul>
+
+  <h2>9. Trình trợ giúp Store và cài đặt dùng chung</h2>
+  <ul>
+    <li><code>CleanCareStore.exe</code> không cần và không xin quyền quản trị. Có nó là vì cửa sổ mua của Microsoft Store phải được mở từ một chương trình quyền thường.</li>
+    <li>Nó chỉ đọc một cài đặt dùng chung là ngôn ngữ hiển thị trong <code>HKCU\Software\CleanCare</code>. Nó không ghi gì vào registry.</li>
+    <li>Nó trao đổi các tệp chữ nhỏ với cửa sổ chính trong <code>%ProgramData%\CleanCare\store</code>. Người dùng thường thêm được tệp ở đó nhưng không thay được thư mục, vì thư mục thuộc quản trị viên.</li>
+  </ul>
+
+  <h2>10. Những gì còn lại sau khi gỡ và cách xoá</h2>
+  <ul>
+    <li>Windows xoá tệp chương trình và mục khởi động. Gói MSIX không chạy được bước dọn riêng khi gỡ, nên dữ liệu không ảo hoá còn lại: cài đặt trong <code>HKCU\Software\CleanCare</code>, nhật ký và bản sao lưu trong <code>%LOCALAPPDATA%\CleanCare</code>, và dấu dùng thử (mục 7).</li>
+    <li>Muốn xoá hết, dùng Giới thiệu › Xoá dữ liệu ứng dụng trước khi gỡ và tích mọi ô. Hộp thoại này mở luôn được trang gỡ ứng dụng của Windows. Bản sao lưu registry không tích sẵn, vì xoá đi thì không hoàn tác được các lần xoá registry trước đó.</li>
+    <li>Các thiết lập Windows mà người dùng đã đổi bằng phần mềm (ví dụ tắt một ứng dụng khởi động) là thiết lập bình thường của Windows. Chúng giữ nguyên như người dùng đã đặt và đổi lại được trong phần mềm hoặc trong Windows.</li>
   </ul>
 </section>
 <footer>© 2026 LCM-VN. Clean &amp; Care X.</footer>
