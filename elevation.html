@@ -133,7 +133,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
 
   <h2>10. What stays after uninstall and how to remove it</h2>
   <ul>
-    <li>Windows removes the program files and the startup entry. An MSIX package cannot run its own cleanup step, so unvirtualized data stays: settings in <code>HKCU\Software\CleanCare</code>, and logs and backups in <code>%LOCALAPPDATA%\CleanCare</code>. No trial or licence data is among them (section 7).</li>
+    <li>Windows removes the program files and the startup entry. An MSIX package cannot run its own cleanup step, so unvirtualized data stays: settings in <code>HKCU\Software\CleanCare</code>, and logs and backups in <code>%LOCALAPPDATA%\CleanCare</code>. No trial or licence data is among them (section 7). The folder <code>%ProgramData%\CleanCare\store</code> can also stay: it holds only the short-lived text files exchanged with the Store helper (section 9), which are deleted after each request, so it is normally empty.</li>
     <li>To remove all of it, use About › Delete app data before uninstalling and tick every box. The dialog can then open the Windows uninstall page. Registry backups are not ticked by default, because without them earlier registry deletions cannot be undone.</li>
     <li>Windows settings the user changed with the app (for example a disabled startup app) are normal Windows settings. They stay as the user set them and can be changed back in the app or in Windows.</li>
   </ul>
@@ -224,7 +224,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
 
   <h2>10. Những gì còn lại sau khi gỡ và cách xoá</h2>
   <ul>
-    <li>Windows xoá tệp chương trình và mục khởi động. Gói MSIX không chạy được bước dọn riêng khi gỡ, nên dữ liệu không ảo hoá còn lại: cài đặt trong <code>HKCU\Software\CleanCare</code>, nhật ký và bản sao lưu trong <code>%LOCALAPPDATA%\CleanCare</code>. Trong đó không có dữ liệu dùng thử hay giấy phép (mục 7).</li>
+    <li>Windows xoá tệp chương trình và mục khởi động. Gói MSIX không chạy được bước dọn riêng khi gỡ, nên dữ liệu không ảo hoá còn lại: cài đặt trong <code>HKCU\Software\CleanCare</code>, nhật ký và bản sao lưu trong <code>%LOCALAPPDATA%\CleanCare</code>. Trong đó không có dữ liệu dùng thử hay giấy phép (mục 7). Thư mục <code>%ProgramData%\CleanCare\store</code> cũng có thể còn lại: nó chỉ chứa các tệp chữ tạm trao đổi với trình trợ giúp Store (mục 9), được xoá sau mỗi yêu cầu, nên thường là thư mục trống.</li>
     <li>Muốn xoá hết, dùng Giới thiệu › Xoá dữ liệu ứng dụng trước khi gỡ và tích mọi ô. Hộp thoại này mở luôn được trang gỡ ứng dụng của Windows. Bản sao lưu registry không tích sẵn, vì xoá đi thì không hoàn tác được các lần xoá registry trước đó.</li>
     <li>Các thiết lập Windows mà người dùng đã đổi bằng phần mềm (ví dụ tắt một ứng dụng khởi động) là thiết lập bình thường của Windows. Chúng giữ nguyên như người dùng đã đặt và đổi lại được trong phần mềm hoặc trong Windows.</li>
   </ul>
