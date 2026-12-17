@@ -55,7 +55,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
 
 <section id="en" lang="en">
   <h1>What Clean &amp; Care X does with administrator rights</h1>
-  <p class="meta">Version 1.0.2 · 16 December 2026 · for Microsoft Store reviewers and system administrators. See also the <a href="index.html">privacy policy</a>.</p>
+  <p class="meta">Version 1.0.2 · 17 December 2026 · for Microsoft Store reviewers and system administrators. See also the <a href="index.html">privacy policy</a>.</p>
 
   <h2>1. Which programs run elevated</h2>
   <table>
@@ -90,7 +90,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
   <ul>
     <li><b>Commands.</b> Windows tools are started by their full path under <code>%WINDIR%</code>, never by name through PATH. There is no feature, command line or file that lets another program pass a command to the elevated window.</li>
     <li><b>Uninstallers.</b> Uninstall commands stored under HKLM (writable only by administrators) are started after the normal confirmation. A command stored under HKCU could have been written by any program of that user, so the app shows the exact command and asks again before running it.</li>
-    <li><b>Communication between processes.</b> The window sends the tray one signal that carries no data (“read your settings again”). The tray sends nothing to the window. The Store helper accepts only fixed requests (licence status, purchase, start the tray), without paths or commands, and returns a small text file with the licence result in <code>%ProgramData%\CleanCare\store</code>; its content can only change the licence state and is never executed.</li>
+    <li><b>Communication between processes.</b> The window sends the tray one signal that carries no data (“read your settings again”). The tray sends nothing to the window. The Store helper accepts only fixed requests (licence status, trial or purchase, start the tray), without paths or commands, and returns a small text file with the licence result in <code>%ProgramData%\CleanCare\store</code>; its content can only change the licence state and is never executed.</li>
     <li><b>File system redirection.</b> Junctions and symbolic links are never followed when cleaning. The root of a drive, Windows, Program Files, ProgramData and user profile folders can never be cleaned as a whole. The shared Store folder must be owned by administrators and must not be a link.</li>
     <li><b>Windows and security components.</b> Microsoft, Windows and Windows Defender folders, keys and services are excluded from leftover scans. The app does not change Defender, the firewall state, SmartScreen, UAC or Windows Update settings.</li>
   </ul>
@@ -109,12 +109,12 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
     <li>Cache cleaning, permanent deletion, secure delete and wiping free space cannot be undone. The app says so before starting.</li>
   </ul>
 
-  <h2>7. Trial and licence marker</h2>
+  <h2>7. Trial and licence</h2>
   <ul>
-    <li><b>Where:</b> values named <code>lic_*</code> in <code>HKCU\Software\CleanCare</code> and <code>HKLM\Software\CleanCare</code>, and the file <code>%ProgramData%\CleanCare\license.dat</code>. They hold the trial start date, the last time of use and the Pro status, with a check code.</li>
-    <li><b>Why it stays after uninstall:</b> so that reinstalling does not restart the 7-day trial. It is not used for anything else and never leaves the computer.</li>
-    <li><b>How to remove it completely:</b> About › Delete app data, tick “Trial date and license marker”. All copies are deleted. Do this before uninstalling.</li>
-    <li><b>Where it is disclosed:</b> in that dialog, in the privacy policy and in the Store description.</li>
+    <li><b>No trial marker on the device.</b> The 7-day trial is held by the Microsoft Store as a free durable add-on. The user clicks “Start trial” and confirms the free item in the Store window. The app asks the Store for the date it was acquired and counts 7 days from it.</li>
+    <li><b>Reinstalling or deleting app data does not restart the trial,</b> because the date belongs to the Microsoft account. Nothing has to stay on the computer for that.</li>
+    <li><b>Offline use.</b> The latest Store answer is remembered in the package's own folder, <code>%LOCALAPPDATA%\Packages\…\LocalState\license.txt</code>. Windows deletes that folder when the app is uninstalled.</li>
+    <li><b>Version 1.0.0</b> kept the trial date in <code>HKCU\Software\CleanCare</code> and <code>HKLM\Software\CleanCare</code> (values <code>lic_*</code>) and in <code>%ProgramData%\CleanCare\license.dat</code>. Version 1.0.2 deletes all of them the first time it is opened and never writes them again.</li>
   </ul>
 
   <h2>8. Why unvirtualized writes are needed</h2>
@@ -133,7 +133,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
 
   <h2>10. What stays after uninstall and how to remove it</h2>
   <ul>
-    <li>Windows removes the program files and the startup entry. An MSIX package cannot run its own cleanup step, so unvirtualized data stays: settings in <code>HKCU\Software\CleanCare</code>, logs and backups in <code>%LOCALAPPDATA%\CleanCare</code>, and the trial marker (section 7).</li>
+    <li>Windows removes the program files and the startup entry. An MSIX package cannot run its own cleanup step, so unvirtualized data stays: settings in <code>HKCU\Software\CleanCare</code>, and logs and backups in <code>%LOCALAPPDATA%\CleanCare</code>. No trial or licence data is among them (section 7).</li>
     <li>To remove all of it, use About › Delete app data before uninstalling and tick every box. The dialog can then open the Windows uninstall page. Registry backups are not ticked by default, because without them earlier registry deletions cannot be undone.</li>
     <li>Windows settings the user changed with the app (for example a disabled startup app) are normal Windows settings. They stay as the user set them and can be changed back in the app or in Windows.</li>
   </ul>
@@ -146,7 +146,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
 
 <section id="vi" lang="vi">
   <h1>Clean &amp; Care X làm gì với quyền quản trị</h1>
-  <p class="meta">Phiên bản 1.0.2 · 16/12/2026 · dành cho người duyệt của Microsoft Store và quản trị viên. Xem thêm <a href="index.html#vi">chính sách quyền riêng tư</a>.</p>
+  <p class="meta">Phiên bản 1.0.2 · 17/12/2026 · dành cho người duyệt của Microsoft Store và quản trị viên. Xem thêm <a href="index.html#vi">chính sách quyền riêng tư</a>.</p>
 
   <h2>1. Chương trình nào chạy quyền quản trị</h2>
   <table>
@@ -181,7 +181,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
   <ul>
     <li><b>Lệnh.</b> Công cụ Windows được gọi bằng đường dẫn đầy đủ trong <code>%WINDIR%</code>, không tìm theo tên qua PATH. Không có tính năng, dòng lệnh hay tệp nào cho phép phần mềm khác đưa lệnh vào cửa sổ quyền quản trị.</li>
     <li><b>Trình gỡ cài đặt.</b> Lệnh gỡ lưu ở HKLM (chỉ quản trị viên ghi được) chạy sau xác nhận thông thường. Lệnh gỡ lưu ở HKCU có thể do phần mềm bất kỳ của người dùng ghi, nên phần mềm hiện đúng lệnh đó và hỏi lại trước khi chạy.</li>
-    <li><b>Liên lạc giữa các tiến trình.</b> Cửa sổ chỉ gửi cho khay một tín hiệu không kèm dữ liệu (“đọc lại thiết lập”). Khay không gửi gì cho cửa sổ. Trình trợ giúp Store chỉ nhận vài yêu cầu cố định (trạng thái giấy phép, mua, mở khay), không nhận đường dẫn hay lệnh, và trả về một tệp chữ nhỏ ghi kết quả giấy phép trong <code>%ProgramData%\CleanCare\store</code>; nội dung này chỉ đổi được trạng thái giấy phép, không bao giờ được thực thi.</li>
+    <li><b>Liên lạc giữa các tiến trình.</b> Cửa sổ chỉ gửi cho khay một tín hiệu không kèm dữ liệu (“đọc lại thiết lập”). Khay không gửi gì cho cửa sổ. Trình trợ giúp Store chỉ nhận vài yêu cầu cố định (trạng thái giấy phép, dùng thử hoặc mua, mở khay), không nhận đường dẫn hay lệnh, và trả về một tệp chữ nhỏ ghi kết quả giấy phép trong <code>%ProgramData%\CleanCare\store</code>; nội dung này chỉ đổi được trạng thái giấy phép, không bao giờ được thực thi.</li>
     <li><b>Chuyển hướng thư mục.</b> Khi dọn không bao giờ đi theo junction hay symbolic link. Không thể dọn nguyên cả gốc ổ đĩa, Windows, Program Files, ProgramData hay thư mục người dùng. Thư mục Store dùng chung phải do quản trị viên sở hữu và không được là liên kết.</li>
     <li><b>Thành phần Windows và bảo mật.</b> Thư mục, khoá và dịch vụ của Microsoft, Windows, Windows Defender bị loại khỏi quét phần còn sót. Phần mềm không thay đổi Defender, trạng thái tường lửa, SmartScreen, UAC hay thiết lập Windows Update.</li>
   </ul>
@@ -200,12 +200,12 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
     <li>Dọn bộ nhớ đệm, xoá hẳn, xoá không thể khôi phục và xoá sạch dung lượng trống thì không hoàn tác được. Phần mềm báo trước khi làm.</li>
   </ul>
 
-  <h2>7. Dấu dùng thử và giấy phép</h2>
+  <h2>7. Dùng thử và giấy phép</h2>
   <ul>
-    <li><b>Nằm ở đâu:</b> các giá trị <code>lic_*</code> trong <code>HKCU\Software\CleanCare</code> và <code>HKLM\Software\CleanCare</code>, và tệp <code>%ProgramData%\CleanCare\license.dat</code>. Gồm ngày bắt đầu dùng thử, lần dùng gần nhất và trạng thái Pro, kèm mã kiểm tra.</li>
-    <li><b>Vì sao còn lại sau khi gỡ:</b> để cài lại không làm mới 7 ngày dùng thử. Không dùng vào việc khác và không rời khỏi máy.</li>
-    <li><b>Cách xoá hẳn:</b> Giới thiệu › Xoá dữ liệu ứng dụng, tích “Dấu ngày dùng thử và giấy phép”. Mọi bản sao đều bị xoá. Làm trước khi gỡ.</li>
-    <li><b>Nói rõ ở đâu:</b> ngay trong hộp thoại đó, trong chính sách quyền riêng tư và trong mô tả trên Store.</li>
+    <li><b>Không có dấu dùng thử trên máy.</b> Microsoft Store giữ 7 ngày dùng thử dưới dạng một add-on giá 0 đồng. Người dùng bấm “Bắt đầu dùng thử” và xác nhận món này trong cửa sổ Store. Phần mềm hỏi Store ngày nhận rồi tính 7 ngày từ ngày đó.</li>
+    <li><b>Cài lại hay xoá dữ liệu ứng dụng không làm mới thời gian dùng thử,</b> vì ngày này thuộc tài khoản Microsoft. Không cần để lại gì trên máy.</li>
+    <li><b>Khi không có mạng.</b> Câu trả lời gần nhất của Store được nhớ tạm trong thư mục riêng của gói, <code>%LOCALAPPDATA%\Packages\…\LocalState\license.txt</code>. Windows xoá thư mục này khi gỡ phần mềm.</li>
+    <li><b>Bản 1.0.0</b> lưu ngày dùng thử trong <code>HKCU\Software\CleanCare</code>, <code>HKLM\Software\CleanCare</code> (giá trị <code>lic_*</code>) và <code>%ProgramData%\CleanCare\license.dat</code>. Bản 1.0.2 xoá hết ở lần mở đầu tiên và không ghi lại nữa.</li>
   </ul>
 
   <h2>8. Vì sao cần ghi không ảo hoá</h2>
@@ -224,7 +224,7 @@ footer{margin-top:56px;color:var(--sub);font-size:14px}
 
   <h2>10. Những gì còn lại sau khi gỡ và cách xoá</h2>
   <ul>
-    <li>Windows xoá tệp chương trình và mục khởi động. Gói MSIX không chạy được bước dọn riêng khi gỡ, nên dữ liệu không ảo hoá còn lại: cài đặt trong <code>HKCU\Software\CleanCare</code>, nhật ký và bản sao lưu trong <code>%LOCALAPPDATA%\CleanCare</code>, và dấu dùng thử (mục 7).</li>
+    <li>Windows xoá tệp chương trình và mục khởi động. Gói MSIX không chạy được bước dọn riêng khi gỡ, nên dữ liệu không ảo hoá còn lại: cài đặt trong <code>HKCU\Software\CleanCare</code>, nhật ký và bản sao lưu trong <code>%LOCALAPPDATA%\CleanCare</code>. Trong đó không có dữ liệu dùng thử hay giấy phép (mục 7).</li>
     <li>Muốn xoá hết, dùng Giới thiệu › Xoá dữ liệu ứng dụng trước khi gỡ và tích mọi ô. Hộp thoại này mở luôn được trang gỡ ứng dụng của Windows. Bản sao lưu registry không tích sẵn, vì xoá đi thì không hoàn tác được các lần xoá registry trước đó.</li>
     <li>Các thiết lập Windows mà người dùng đã đổi bằng phần mềm (ví dụ tắt một ứng dụng khởi động) là thiết lập bình thường của Windows. Chúng giữ nguyên như người dùng đã đặt và đổi lại được trong phần mềm hoặc trong Windows.</li>
   </ul>
